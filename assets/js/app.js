@@ -1,8 +1,17 @@
 const siteMetadata = {
-  libraryUpdated: "2026-11-25",
+  libraryUpdated: "2026-12-09",
 };
 
 const recipes = [
+  {
+    title: "Vegan Tofu & Cashew Cream Cheese",
+    subtitle: "Tangy, creamy tofu and cashew spread with fresh dill",
+    description:
+      "Blend extra-firm tofu, soaked cashews, lemon, and white miso into a smooth vegan cream cheese. Stir in fresh herbs and chill for bagels, toast, or sandwiches.",
+    href: "./recipes/vegan-tofu-cashew-cream-cheese/",
+    tags: ["Vegan", "Breakfast", "Condiment", "Tofu", "Cashews", "No-Cook"],
+    featured: true,
+  },
   {
     title: "Cinnamon Navy Bean Pie",
     subtitle: "Banana-sweetened custard with a cinnamon oat crust",
