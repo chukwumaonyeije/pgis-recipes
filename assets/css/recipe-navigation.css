@@ -1,0 +1,35 @@
+.recipe-home-link {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #064e3b;
+  font: 600 13px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 10%);
+}
+
+.recipe-home-link:hover {
+  background: #ecfdf5;
+  border-color: #059669;
+}
+
+.recipe-home-link:focus-visible {
+  outline: 3px solid #059669;
+  outline-offset: 3px;
+}
+
+@media print {
+  .recipe-home-link {
+    display: none;
+  }
+}

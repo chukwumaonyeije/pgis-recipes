@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { execFileSync } from "node:child_process";
+import { addRecipeNavigation } from "./recipe-navigation.mjs";
 
 const repoRoot = process.cwd();
 const appJsPath = path.join(repoRoot, "assets", "js", "app.js");
@@ -219,6 +220,7 @@ function main() {
     const tempMarkdownPath = path.join(os.tmpdir(), `${slug}-${process.pid}.md`);
     fs.writeFileSync(tempMarkdownPath, buildDeckMarkdown(recipe), "utf8");
     runMarp(tempMarkdownPath, path.join(recipeDir, "index.html"));
+    addRecipeNavigation(path.join(recipeDir, "index.html"));
     fs.rmSync(tempMarkdownPath, { force: true });
 
     generatedEntries.push(buildAppEntry(recipe, slug));

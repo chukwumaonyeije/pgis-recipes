@@ -156,8 +156,9 @@ The cleanest maintenance pattern is:
 1. Export the Marp deck as HTML.
 2. Create a new folder inside `recipes/` using a clean URL slug.
 3. Save the exported HTML file into that folder as `index.html`.
-4. Add a new metadata object to the `recipes` array in `assets/js/app.js`.
-5. Commit and push the change.
+4. Run `node scripts/add-recipe-navigation.mjs` to add the small “Back to home” link. This is safe to rerun after re-exporting decks; the recipe import script also adds the link automatically.
+5. Add a new metadata object to the `recipes` array in `assets/js/app.js`.
+6. Commit and push the change.
 
 ### Example
 
