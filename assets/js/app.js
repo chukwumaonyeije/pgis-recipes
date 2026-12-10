@@ -1,8 +1,16 @@
 const siteMetadata = {
-  libraryUpdated: "2026-12-09",
+  libraryUpdated: "2026-12-10",
 };
 
 const recipes = [
+  {
+    title: "Mastering-Diabetes-Friendly Black Bean Hot Chocolate",
+    subtitle: "Creamy cocoa with black beans, soy milk, and Medjool dates",
+    description: "Black beans give this creamy, date-sweetened hot chocolate its body. Blend and gently warm one mug in 10 minutes.",
+    href: "./recipes/black-bean-hot-chocolate/",
+    tags: ["Beverage", "Snack", "Vegan", "Oil-Free", "Gluten-Free", "High Fiber", "WFPB", "Mastering Diabetes"],
+    featured: false,
+  },
   {
     title: "Vegan Tofu & Cashew Cream Cheese",
     subtitle: "Tangy, creamy tofu and cashew spread with fresh dill",
