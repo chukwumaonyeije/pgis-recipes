@@ -4,6 +4,14 @@ const siteMetadata = {
 
 const recipes = [
   {
+    title: "Mastering-Diabetes-Friendly Frozen Bean Smoothie",
+    subtitle: "Frozen navy bean smoothie with wild blueberries and Medjool dates",
+    description: "Frozen navy beans and wild blueberries make a thick, date-sweetened smoothie in five minutes once the beans are frozen.",
+    href: "./recipes/frozen-bean-smoothie/",
+    tags: ["Smoothie", "Beverage", "Breakfast", "Snack", "Vegan", "Oil-Free", "Gluten-Free", "High Fiber", "WFPB", "Mastering Diabetes"],
+    featured: true,
+  },
+  {
     title: "Mastering-Diabetes-Friendly Black Bean Hot Chocolate",
     subtitle: "Creamy cocoa with black beans, soy milk, and Medjool dates",
     description: "Black beans give this creamy, date-sweetened hot chocolate its body. Blend and gently warm one mug in 10 minutes.",
