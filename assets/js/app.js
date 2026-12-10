@@ -9,7 +9,7 @@ const recipes = [
     description: "Black beans give this creamy, date-sweetened hot chocolate its body. Blend and gently warm one mug in 10 minutes.",
     href: "./recipes/black-bean-hot-chocolate/",
     tags: ["Beverage", "Snack", "Vegan", "Oil-Free", "Gluten-Free", "High Fiber", "WFPB", "Mastering Diabetes"],
-    featured: false,
+    featured: true,
   },
   {
     title: "Vegan Tofu & Cashew Cream Cheese",
