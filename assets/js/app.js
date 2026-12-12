@@ -1,8 +1,17 @@
 const siteMetadata = {
-  libraryUpdated: "2026-12-10",
+  libraryUpdated: "2026-12-12",
 };
 
 const recipes = [
+  {
+    title: "Beyond the Salad",
+    subtitle: "December 13–18, 2026 · Sunday meal plan",
+    description: "Cook five warm dishes on Sunday for ten weekday lunches and dinners. Includes a shopping checklist, prep timeline and freezer guide.",
+    href: "./recipes/beyond-the-salad/",
+    tags: ["Meal Plan", "Meal Prep", "Lunch", "Dinner", "WFPB", "Oil-Free", "Mastering Diabetes"],
+    featured: true,
+    mealPlan: true,
+  },
   {
     title: "Mastering-Diabetes-Friendly Frozen Bean Smoothie",
     subtitle: "Frozen navy bean smoothie with wild blueberries and Medjool dates",
@@ -501,7 +510,7 @@ function createRecipeCard(recipe) {
   article.className = "recipe-card";
   article.href = recipe.href;
   article.innerHTML = `
-    <span class="card-kicker">Recipe Deck</span>
+    <span class="card-kicker">${recipe.mealPlan ? "Meal Plan" : "Recipe Deck"}</span>
     <div>
       <h3 class="card-title">${recipe.title}</h3>
       <p class="card-subtitle">${recipe.subtitle}</p>
@@ -533,7 +542,7 @@ function createFeaturedCard(recipe) {
     </div>
     <p class="featured-card-description">${recipe.description}</p>
     <div class="card-footer">
-      <span>View recipe deck</span>
+      <span>${recipe.mealPlan ? "View meal plan" : "View recipe deck"}</span>
       <span class="card-arrow" aria-hidden="true">→</span>
     </div>
   `;
