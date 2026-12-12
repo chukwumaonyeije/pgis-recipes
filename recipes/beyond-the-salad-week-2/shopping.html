@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunday shopping · Beyond the Salad · Week 2 · PGIS Recipes</title>
+<style>
+body{margin:auto;padding:20px;max-width:1100px;background:#eef6f5;color:#0f172a;font:17px/1.5 system-ui}
+a,h2{color:#0f766e}h1{line-height:1.1;margin-bottom:8px}h2{font-size:20px}
+header{position:sticky;top:0;background:#eef6f5;padding:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;background:#134e4a;color:white;padding:10px 14px;border:none;border-radius:10px;cursor:pointer}
+#reset{background:white;color:#134e4a}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:15px}
+section{background:white;border-radius:18px;padding:0 18px 18px}
+label{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #dbe4e8;cursor:pointer}
+input{accent-color:#0f766e;width:22px;height:22px;flex:none}
+input:checked+span{text-decoration:line-through;color:#64748b}
+textarea{width:95%;height:200px}
+@media print{header,nav{display:none}main{display:block;columns:2}label{padding:1px;font-size:12px}}
+</style>
+<nav><a href="./">← Beyond the Salad · Week 2</a> · <a href="../../">PGIS Recipes</a></nav>
+<h1>Sunday shopping checklist</h1>
+<b>December 20, 2026 · 10 lunches and dinners</b>
+<p>Check your pantry first. Choose no-salt-added canned beans or precooked legumes to save time. Breakfast and snack extras are separate.</p>
+<header><strong id="count" aria-live="polite"></strong><button id="copy">Copy list</button><button id="reset">Reset</button><span role="status"></span></header>
+<textarea hidden readonly aria-label="Shopping list for manual copying"></textarea>
+<main></main>
+<p><b>Optional extras</b> · Rolled oats, unsweetened soy milk, blueberries, bananas, ground flaxseed and extra chickpeas for snacks.</p>
+<script>
+const groups = {
+  'Beans, legumes and grains': [
+    'Yellow split peas — 1½ cups dry','Cannellini beans — 2 cans','Small red beans — 2 cups cooked',
+    'Green or brown lentils — 1 cup cooked','Bulgur — ½ cup dry','Brown rice — 1 cup dry'
+  ],
+  'Fresh and frozen produce': [
+    '6 onions','3 carrots','1 bunch celery','1 green bell pepper','1 red bell pepper',
+    '1 head cauliflower','1 head broccoli','1 bunch kale','Frozen sliced okra','1 lemon and 2 limes',
+    'Fresh ginger','2 bulbs garlic','1 stalk lemongrass'
+  ],
+  'Pantry and seasonings': [
+    '2 cans diced tomatoes','Stale whole-grain bread — 2 slices','Reduced-sodium tamari','Smoked paprika',
+    'Turmeric','Cumin','Cinnamon','Za\u2019atar','Thyme, rosemary and bay leaf','Cayenne and red pepper flakes',
+    'Black pepper'
+  ]
+};
+const key = 'pgis-shopping-2026-12-20';
+const statusLine = document.querySelector('[role=status]');
+const boxes = [];
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(key)) || []; } catch {}
+for (const [name, items] of Object.entries(groups)) {
+  const section = document.createElement('section');
+  section.innerHTML = '<h2>'+name+'</h2>';
+  for (const item of items) {
+    const label = document.createElement('label');
+    label.innerHTML = '<input type="checkbox"><span>'+item+'</span>';
+    const box = label.firstChild;
+    box.checked = saved[boxes.length] === true;
+    boxes.push(box);
+    section.append(label);
+  }
+  document.querySelector('main').append(section);
+}
+function refresh() {
+  const states = boxes.map(box => box.checked);
+  document.querySelector('#count').textContent = states.filter(Boolean).length+' of '+states.length;
+  statusLine.textContent = '';
+  try { localStorage.setItem(key,JSON.stringify(states)); }
+  catch { statusLine.textContent = 'Changes last until you leave this page.'; }
+}
+refresh();
+document.querySelector('main').onchange = refresh;
+document.querySelector('#reset').onclick = () => {
+  if (boxes.some(box => box.checked) && confirm('Clear all checked items?')) {
+    boxes.forEach(box => box.checked = false);
+    refresh();
+  }
+};
+document.querySelector('#copy').onclick = async () => {
+  const list = Object.entries(groups).map(([name,items]) => [name,...items].join('\n')).join('\n\n');
+  try {
+    await navigator.clipboard.writeText(list);
+    statusLine.textContent = 'Copied all '+boxes.length+' items.';
+  } catch {
+    const field = document.querySelector('textarea');
+    field.value = list;
+    field.hidden = false;
+    field.select();
+    statusLine.textContent = 'Copy the selected text below.';
+  }
+};
+</script>
+</html>

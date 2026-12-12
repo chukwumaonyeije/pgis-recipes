@@ -4,6 +4,15 @@ const siteMetadata = {
 
 const recipes = [
   {
+    title: "Beyond the Salad · Week 2",
+    subtitle: "December 20–25, 2026 · Sunday meal plan",
+    description: "Five new cuisines — Ethiopian, Thai, Italian, Middle Eastern and Southern — cooked on Sunday for ten weekday lunches and dinners. Includes a shopping checklist, prep timeline and freezer guide.",
+    href: "./recipes/beyond-the-salad-week-2/",
+    tags: ["Meal Plan", "Meal Prep", "Lunch", "Dinner", "WFPB", "Oil-Free", "Mastering Diabetes"],
+    featured: true,
+    mealPlan: true,
+  },
+  {
     title: "Beyond the Salad",
     subtitle: "December 13–18, 2026 · Sunday meal plan",
     description: "Cook five warm dishes on Sunday for ten weekday lunches and dinners. Includes a shopping checklist, prep timeline and freezer guide.",
