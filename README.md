@@ -121,6 +121,46 @@ pgis-recipes/
   The recipe metadata array and rendering logic for featured recipes, recipe cards, tags, and live search.
 - `recipes/<slug>/index.html`
   Individual Marp-exported recipe slideshow files.
+- `assets/images/`
+  Favicon (ICO + PNG), Apple touch icon, manifest icons, and the 1200×630
+  social sharing card used by Open Graph and Twitter tags.
+- `site.webmanifest`
+  Web app manifest (name, theme color, icons).
+- `robots.txt`
+  Crawler directives plus the sitemap location.
+- `sitemap.xml`
+  Generated list of every recipe URL — do not edit by hand.
+- `scripts/generate-sitemap.mjs`
+  Regenerates `sitemap.xml` from the recipe list in `assets/js/app.js`.
+
+## Search engine and sharing metadata
+
+The homepage head carries the full set of tags needed for search results and
+link previews:
+
+- keyword-bearing `<title>` and `<meta name="description">`
+- `<link rel="canonical">` pointing at the live GitHub Pages URL
+- Open Graph tags (`og:title`, `og:description`, `og:image`, `og:image:alt`,
+  `og:image:width`, `og:image:height`)
+- Twitter/X `summary_large_image` card tags, including `twitter:image:alt`
+- JSON-LD `WebSite` schema with a `SearchAction` for `?recipe-search=`, plus a
+  `CollectionPage` for the library itself
+- favicon, Apple touch icon, `theme-color`, and manifest link
+- `robots.txt` pointing at `sitemap.xml`
+
+Social tags use absolute URLs, so `og:image` must reference the live domain
+rather than a relative path. Individual recipe decks set their own sharing
+image and title so a link to one recipe previews that recipe.
+
+### Regenerating the sitemap
+
+`sitemap.xml` is derived from `assets/js/app.js`, so it can never drift from
+the homepage. Run this after adding or removing a deck:
+
+```bash
+node scripts/generate-sitemap.mjs
+```
+
 
 ## How the homepage works
 
@@ -158,7 +198,8 @@ The cleanest maintenance pattern is:
 3. Save the exported HTML file into that folder as `index.html`.
 4. Run `node scripts/add-recipe-navigation.mjs` to add the small “Back to home” link. This is safe to rerun after re-exporting decks; the recipe import script also adds the link automatically.
 5. Add a new metadata object to the `recipes` array in `assets/js/app.js`.
-6. Commit and push the change.
+6. Regenerate the sitemap: `node scripts/generate-sitemap.mjs`.
+7. Commit and push the change.
 
 ### Example
 

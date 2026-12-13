@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Static recipe decks are plain HTML with no crawl traps.
+Sitemap: https://chukwumaonyeije.github.io/pgis-recipes/sitemap.xml
