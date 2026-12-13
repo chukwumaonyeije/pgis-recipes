@@ -6,7 +6,7 @@ const recipes = [
   {
     title: "Beyond the Salad · Week 2",
     subtitle: "December 20–25, 2026 · Sunday meal plan",
-    description: "Five new cuisines — Ethiopian, Thai, Italian, Middle Eastern and Southern — cooked on Sunday for ten weekday lunches and dinners. Includes a shopping checklist, prep timeline and freezer guide.",
+    description: "Five new cuisines — Ethiopian, Thai, Italian, Middle Eastern, and Southern — cooked on Sunday for ten weekday meals, with a shopping checklist and prep timeline.",
     href: "./recipes/beyond-the-salad-week-2/",
     tags: ["Meal Plan", "Meal Prep", "Lunch", "Dinner", "WFPB", "Oil-Free", "Mastering Diabetes"],
     featured: true,
@@ -103,8 +103,7 @@ const recipes = [
   {
     title: "WFPB Banana Tofu Waffles v2",
     subtitle: "High-protein, oil-free waffles with seltzer lift for the Mastering Diabetes protocol",
-    description:
-      "Tofu and chickpea flour do the structural work, banana does all the sweetening. Seltzer folded in last for extra lift and crisp. Two scoops of plant protein push per-waffle protein to 12–14g. Freezes and reheats crispy.",
+    description: "Tofu and chickpea flour do the structural work, banana does the sweetening, and seltzer goes in last for lift. Two scoops of plant protein push 12–14 g per waffle; freezes and reheats crisp.",
     href: "./recipes/banana-tofu-waffles-v2/",
     tags: ["Breakfast", "Meal Prep", "High Protein", "Oil-Free", "No Added Sugar", "Mastering Diabetes", "WFPB", "Freezer-Ready"],
     featured: true,
@@ -239,9 +238,8 @@ const recipes = [
 
   {
     title: "High-Iron Endurance Bowl",
-    subtitle: "Training Nutrition: support oxygen-carrying capacity during training block",
-    description:
-      "This iron-rich bowl is a foundational meal designed to maximize hemoglobin synthesis and oxygen-carrying capacity throughout the half marathon training bl…",
+    subtitle: "Iron-rich training bowl to support oxygen-carrying capacity",
+    description: "Non-heme iron paired with vitamin C to improve absorption, plus fiber and plant protein that hold glycemic impact at low-moderate through heavy weeks.",
     href: "./recipes/high-iron-endurance-bowl/",
     tags: ["Training Nutrition", "Vegan", "Plant Based", "High Iron"],
     featured: false,
@@ -249,9 +247,8 @@ const recipes = [
 
   {
     title: "Hydration and Electrolyte Drink",
-    subtitle: "Intra-Workout Hydration: long runs in warm weather",
-    description:
-      "This all-natural, whole-food based electrolyte drink is specifically formulated to replace sweat losses during long runs in warm weather without the added…",
+    subtitle: "Whole-food electrolytes for long runs in warm weather",
+    description: "Electrolytes from coconut water and citrus to replace sweat losses on long warm-weather runs, without the added sugar or dyes in commercial drinks.",
     href: "./recipes/hydration-and-electrolyte-drink/",
     tags: ["Intra Workout Hydration", "Vegan", "Plant Based", "Hydration"],
     featured: false,
@@ -319,9 +316,8 @@ const recipes = [
 
   {
     title: "Balsamic Brussels Sprouts and Freekeh Bowl",
-    subtitle: "Main Dish / Bowl",
-    description:
-      "This Balsamic Brussels Sprouts and Freekeh Bowl provides a robust, fiber-dense alternative to the Roasted Veggie Quinoa Bowl, utilizing a deeply flavorful…",
+    subtitle: "Roasted Brussels sprouts and chewy freekeh with a balsamic reduction",
+    description: "Oil-free roasted Brussels sprouts over cracked freekeh with a tangy balsamic reduction — a fiber-dense bowl with a low-moderate glycemic impact.",
     href: "./recipes/balsamic-brussels-sprouts-and-freekeh-bowl/",
     tags: ["Main Dish", "Bowl", "Vegan", "Plant Based"],
     featured: false,
@@ -329,9 +325,8 @@ const recipes = [
 
   {
     title: "Black Bean and Sweet Potato Enchilada Skillet",
-    subtitle: "Main Dish",
-    description:
-      "This Black Bean and Sweet Potato Enchilada Skillet is a hearty, one-pan alternative to the Red Lentil Pizza Crust, offering a robust, Mexican-inspired fla…",
+    subtitle: "One-pan Mexican-inspired skillet with black beans and sweet potato",
+    description: "Black beans, diced sweet potato, and a smoky oil-free enchilada sauce in one pan — fiber-rich, low-moderate glycemic, and built for training weeks.",
     href: "./recipes/black-bean-and-sweet-potato-enchilada-skillet/",
     tags: ["Main Dish", "Vegan", "Plant Based", "Anti Inflammatory"],
     featured: false,
@@ -339,9 +334,8 @@ const recipes = [
 
   {
     title: "Broccoli Slaw and Edamame Endurance Salad",
-    subtitle: "Salad / Meal Prep",
-    description:
-      "This Broccoli Slaw and Edamame Endurance Salad provides a crunchy, nutrient-dense alternative to the Kale-Cabbage Power Salad, designed specifically for m…",
+    subtitle: "Crunchy slaw with edamame and an oil-free ginger-miso dressing",
+    description: "Shredded broccoli stems, carrot, and shelled edamame in a tangy oil-free ginger-miso dressing — high volume, very low glycemic, made to hold for days.",
     href: "./recipes/broccoli-slaw-and-edamame-endurance-salad/",
     tags: ["Salad", "Meal Prep", "Vegan", "Plant Based"],
     featured: false,
@@ -349,9 +343,8 @@ const recipes = [
 
   {
     title: "Ginger-Turmeric Healing Kraut",
-    subtitle: "Condiment",
-    description:
-      "This Ginger-Turmeric Healing Kraut is a vibrant, deeply anti-inflammatory alternative to the Citrus Jalapeño Curtido, functioning as a daily condiment to…",
+    subtitle: "Wild-fermented cabbage with fresh ginger and turmeric",
+    description: "Wild-fermented cabbage with fresh ginger and turmeric — a very low glycemic daily condiment for gut health, digestion, and nutrient absorption.",
     href: "./recipes/ginger-turmeric-healing-kraut/",
     tags: ["Condiment", "Vegan", "Plant Based", "Anti Inflammatory"],
     featured: false,
@@ -359,9 +352,8 @@ const recipes = [
 
   {
     title: "Matcha Mango Recovery Smoothie",
-    subtitle: "Smoothie / Breakfast",
-    description:
-      "This Matcha Mango Recovery Smoothie provides a vibrant, tropical alternative to the Black Cherry and Chocolate Smoothie, designed specifically for pre- or…",
+    subtitle: "Matcha, mango, and hemp seed smoothie for pre- or post-training",
+    description: "Ceremonial matcha, frozen mango, spinach, and hemp seeds for a steady low-moderate glycemic blend of protein and antioxidants around training.",
     href: "./recipes/matcha-mango-recovery-smoothie/",
     tags: ["Smoothie", "Breakfast", "Vegan", "Plant Based"],
     featured: false,
@@ -369,9 +361,8 @@ const recipes = [
 
   {
     title: "Miso-Glazed Eggplant and Sorghum Bowl",
-    subtitle: "Main Dish / Bowl",
-    description:
-      "This Miso-Glazed Eggplant and Sorghum Bowl offers a savory, umami-rich alternative to the Roasted Butternut Squash Bowl, utilizing a different roasted veg…",
+    subtitle: "Umami-rich roasted eggplant over chewy sorghum",
+    description: "Oil-free roasted eggplant over chewy sorghum with an edamame-spinach base — deep umami at a low-moderate glycemic impact, a savory break from squash.",
     href: "./recipes/miso-glazed-eggplant-and-sorghum-bowl/",
     tags: ["Main Dish", "Bowl", "Vegan", "Plant Based"],
     featured: false,
@@ -379,9 +370,8 @@ const recipes = [
 
   {
     title: "Savory Chickpea Scramble Recovery Bowl",
-    subtitle: "Breakfast / Recovery Meal",
-    description:
-      "This Savory Chickpea Scramble Recovery Bowl offers a robust, protein-packed alternative to the Tofu-Oat Waffles, designed specifically for post-endurance…",
+    subtitle: "Chickpea and quinoa scramble for post-endurance repair",
+    description: "Mashed chickpeas and quinoa in place of tofu and oats, delivering amino acids and complex carbs for muscle repair without spiking glucose.",
     href: "./recipes/savory-chickpea-scramble-recovery-bowl/",
     tags: ["Breakfast", "Recovery Meal", "Vegan", "Plant Based"],
     featured: false,
@@ -389,9 +379,8 @@ const recipes = [
 
   {
     title: "Smoky Mustard Roasted Radishes",
-    subtitle: "Snack / Side Dish",
-    description:
-      "These Smoky Mustard Roasted Radishes offer a surprisingly sweet, deeply savory alternative to Spicy Roasted Cauliflower Bites.",
+    subtitle: "Roasted radishes in a Dijon and smoked paprika glaze",
+    description: "Oil-free roasting turns radishes mellow and almost potato-like; a Dijon and smoked paprika glaze makes them a very low glycemic snack or side.",
     href: "./recipes/smoky-mustard-roasted-radishes/",
     tags: ["Snack", "Side Dish", "Vegan", "Plant Based"],
     featured: false,
@@ -399,9 +388,8 @@ const recipes = [
 
   {
     title: "Smoky Split Pea and Farro Soup",
-    subtitle: "Stew / Recovery Meal",
-    description:
-      "This Smoky Split Pea and Farro Soup serves as a hearty, nutrient-dense alternative to the Mushroom-Barley Stew, perfect for post-training recovery.",
+    subtitle: "Smoky split pea and farro soup for post-training recovery",
+    description: "Green split peas and pearled farro in a deep smoky broth — complex carbs and amino acids for post-training recovery at a moderate glycemic impact.",
     href: "./recipes/smoky-split-pea-and-farro-soup/",
     tags: ["Stew", "Recovery Meal", "Vegan", "Plant Based"],
     featured: false,
