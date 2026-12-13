@@ -161,6 +161,18 @@ the homepage. Run this after adding or removing a deck:
 node scripts/generate-sitemap.mjs
 ```
 
+### Checking the metadata
+
+`scripts/check-metadata.mjs` is a read-only, dependency-free check for the
+things that rot silently on a static site: head tags that must agree with each
+other, the JSON-LD `SearchAction` key matching the key `app.js` actually reads,
+icon files at the dimensions the tags claim, a sitemap that matches the recipe
+list, and no hardcoded deck totals in static text. It exits non-zero on failure.
+
+```bash
+node scripts/check-metadata.mjs
+```
+
 
 ## How the homepage works
 
@@ -199,7 +211,8 @@ The cleanest maintenance pattern is:
 4. Run `node scripts/add-recipe-navigation.mjs` to add the small “Back to home” link. This is safe to rerun after re-exporting decks; the recipe import script also adds the link automatically.
 5. Add a new metadata object to the `recipes` array in `assets/js/app.js`.
 6. Regenerate the sitemap: `node scripts/generate-sitemap.mjs`.
-7. Commit and push the change.
+7. Check the metadata: `node scripts/check-metadata.mjs`.
+8. Commit and push the change.
 
 ### Example
 
