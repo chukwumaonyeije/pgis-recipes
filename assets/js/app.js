@@ -502,53 +502,36 @@ function createTagList(tags) {
   return tagList;
 }
 
-function createRecipeCard(recipe) {
+function createRecipeCard(recipe, featured = false) {
   const article = document.createElement("a");
-  article.className = "recipe-card";
+  article.className = featured ? "featured-card" : "recipe-card";
   article.href = recipe.href;
+  const slug = recipe.href.split("/").filter(Boolean).pop();
+  const title = recipe.title.replace(/^Mastering-Diabetes-Friendly /, "");
+  const covers = {
+    "beyond-the-salad": ["post-race-celebration-bowl", "instant-pot-mushroom-barley-stew", "high-iron-endurance-bowl"],
+    "beyond-the-salad-week-2": ["smoky-split-pea-and-farro-soup", "spicy-roasted-cauliflower-bites", "anti-inflammatory-recovery-soup"],
+  };
+  const images = (covers[slug] ?? [slug]).map(name =>
+    `<img loading="lazy" alt="" src="./assets/images/dishes/${name}.webp" />`
+  ).join("");
   article.innerHTML = `
-    <span class="card-kicker">${recipe.mealPlan ? "Meal Plan" : "Recipe Deck"}</span>
-    <div>
-      <h3 class="card-title">${recipe.title}</h3>
-      <p class="card-subtitle">${recipe.subtitle}</p>
+    <div class="cover">${images}</div>
+    <div class="card-copy">
+      <span class="eyebrow">${recipe.tags[0]}</span>
+      <h3>${title}</h3>
+      <p>${recipe.subtitle}</p>
     </div>
-    <p class="recipe-card-description">${recipe.description}</p>
-    <div class="card-footer">
-      <span>Open slideshow</span>
-      <span class="card-arrow" aria-hidden="true">→</span>
-    </div>
+    <div class="card-footer">${recipe.mealPlan ? "View meal plan" : "Open slideshow"} <span aria-hidden="true">→</span></div>
   `;
 
-  article.insertBefore(
-    createTagList(recipe.tags),
-    article.querySelector(".card-footer")
-  );
-
-  return article;
-}
-
-function createFeaturedCard(recipe) {
-  const article = document.createElement("a");
-  article.className = "featured-card";
-  article.href = recipe.href;
-  article.innerHTML = `
-    <span class="card-kicker">Featured</span>
-    <div>
-      <h3 class="card-title">${recipe.title}</h3>
-      <p class="card-subtitle">${recipe.subtitle}</p>
-    </div>
-    <p class="featured-card-description">${recipe.description}</p>
-    <div class="card-footer">
-      <span>${recipe.mealPlan ? "View meal plan" : "View recipe deck"}</span>
-      <span class="card-arrow" aria-hidden="true">→</span>
-    </div>
-  `;
-
-  article.insertBefore(
-    createTagList(recipe.tags),
-    article.querySelector(".card-footer")
-  );
-
+  // Recipes added before their artwork is ready still have a working card.
+  article.querySelectorAll("img").forEach(photo => {
+    photo.addEventListener("error", () => photo.remove());
+  });
+  if (!featured) {
+    article.querySelector(".card-copy").append(createTagList(recipe.tags));
+  }
   return article;
 }
 
@@ -556,9 +539,19 @@ function renderFeatured() {
   if (!featuredGrid) return;
 
   const featuredRecipes = recipes.filter((recipe) => recipe.featured);
-  featuredGrid.replaceChildren(...featuredRecipes.map(createFeaturedCard));
-}
+  featuredGrid.replaceChildren(...featuredRecipes.map(recipe => createRecipeCard(recipe, true)));
 
+  const [previous, next] = document.querySelectorAll("#featured button");
+  function updateControls() {
+    previous.disabled = featuredGrid.scrollLeft <= 1;
+    next.disabled = featuredGrid.scrollLeft + featuredGrid.clientWidth >= featuredGrid.scrollWidth - 1;
+  }
+  previous.addEventListener("click", () => featuredGrid.scrollBy(-featuredGrid.clientWidth, 0));
+  next.addEventListener("click", () => featuredGrid.scrollBy(featuredGrid.clientWidth, 0));
+  featuredGrid.addEventListener("scroll", updateControls);
+  window.addEventListener("resize", updateControls);
+  updateControls();
+}
 function renderTagSummary() {
   if (!tagSummary) return;
 
@@ -582,7 +575,7 @@ function renderRecipeGrid(query = "") {
     recipeMatches(recipe, normalizedQuery)
   );
 
-  recipeGrid.replaceChildren(...filteredRecipes.map(createRecipeCard));
+  recipeGrid.replaceChildren(...filteredRecipes.map(recipe => createRecipeCard(recipe)));
 
   if (emptyState) {
     emptyState.hidden = filteredRecipes.length > 0;
