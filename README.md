@@ -8,9 +8,9 @@ It is designed as a calm, presentation-oriented front door for recipe experiment
 
 - Repository: [chukwumaonyeije/pgis-recipes](https://github.com/chukwumaonyeije/pgis-recipes)
 - Expected GitHub Pages URL: [https://chukwumaonyeije.github.io/pgis-recipes/](https://chukwumaonyeije.github.io/pgis-recipes/)
-- Current library status as of December 10, 2026: 45 recipe decks, including 19 featured on the homepage
+- Current library status as of December 16, 2026: 48 decks, including 22 featured on the homepage
 
-A recently featured recipe is [Cinnamon Navy Bean Pie](https://chukwumaonyeije.github.io/pgis-recipes/recipes/cinnamon-navy-bean-pie/), a banana-sweetened dessert with an oil-free oat crust and about 8 g protein per slice. [Read the full recipe](recipes/cinnamon-navy-bean-pie/wiki.md).
+[PGIS Black Bean & Silken Tofu Chocolate Mousse](recipes/black-bean-silken-tofu-chocolate-mousse/index.html) makes four servings with about 7 g of fiber and 10 g of protein each. [Read the full recipe](recipes/black-bean-silken-tofu-chocolate-mousse/wiki.md).
 
 ## What is PGIS?
 

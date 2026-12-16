@@ -1,5 +1,5 @@
 const siteMetadata = {
-  libraryUpdated: "2026-12-12",
+  libraryUpdated: "2026-12-16",
 };
 
 const recipes = [
@@ -20,6 +20,14 @@ const recipes = [
     tags: ["Meal Plan", "Meal Prep", "Lunch", "Dinner", "WFPB", "Oil-Free", "Mastering Diabetes"],
     featured: true,
     mealPlan: true,
+  },
+  {
+    title: "PGIS Black Bean & Silken Tofu Chocolate Mousse",
+    subtitle: "Date-sweetened dark chocolate mousse with fresh berries",
+    description: "Medjool dates sweeten this WFPB dark chocolate mousse. Black beans and silken tofu give it a creamy texture without cream, added oil or refined sugar.",
+    href: "./recipes/black-bean-silken-tofu-chocolate-mousse/",
+    tags: ["Dessert", "Vegan", "Oil-Free", "High Fiber", "Tofu", "WFPB", "Mastering Diabetes"],
+    featured: true,
   },
   {
     title: "Mastering-Diabetes-Friendly Frozen Bean Smoothie",
